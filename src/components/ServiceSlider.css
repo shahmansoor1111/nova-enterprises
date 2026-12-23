@@ -1,0 +1,25 @@
+.svc-car{position:relative;padding:0 62px}
+.svc-view{display:grid;overflow:hidden;border-radius:32px;touch-action:pan-y}
+
+/* all slides share one grid cell, so the height never jumps */
+.svc-view .sheet{grid-area:1/1;position:relative;top:0;min-width:0;box-shadow:none;scroll-snap-align:none;
+  opacity:0;visibility:hidden;transform:translateX(calc(var(--pos)*100%)) scale(.94);
+  transition:transform .8s cubic-bezier(.65,0,.2,1),opacity .8s ease,visibility .8s}
+.svc-view .sheet.on{opacity:1;visibility:visible;transform:none}
+
+.svc-arrow{position:absolute;top:calc(50% - 40px);width:48px;height:48px;border:0;border-radius:50%;
+  display:grid;place-items:center;padding-bottom:5px;font-size:2rem;line-height:1;color:#1a1208;
+  background:linear-gradient(135deg,#f3cf8e,#d38a3b);box-shadow:0 6px 18px #d38a3b55;transition:transform .25s}
+.svc-arrow:hover{transform:scale(1.1)}
+.svc-arrow.prev{left:0}
+.svc-arrow.next{right:0}
+
+.svc-dots{display:flex;justify-content:center;align-items:center;gap:8px;height:48px;margin-top:14px}
+.svc-dots button{width:10px;height:10px;padding:0;border:0;border-radius:10px;background:#8a939c80;transition:width .3s,background .3s}
+.svc-dots button.on{width:34px;background:linear-gradient(90deg,#d38a3b,#f3cf8e)}
+
+@media(max-width:900px){
+  .svc-car{padding:0}
+  .svc-view .sheet{padding:28px 20px;align-content:center}
+  .svc-arrow{top:auto;bottom:0}
+}
