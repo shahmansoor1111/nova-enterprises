@@ -10,7 +10,7 @@ const img = (file: string) => `/img/${file}`
 
 /* ---------- Header ---------- */
 export const brandImages = {
-  logo: img('logo.jpg'),
+  logo: img('logo.png'),
 }
 
 /* ---------- Home ---------- */

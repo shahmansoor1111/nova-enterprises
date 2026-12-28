@@ -54,7 +54,10 @@ export const AboutBlock = () => (<>
 export const ContactBlock = () => (
   <section id="contact"><h2>Talk to us</h2>
     <div className="team">{team.map(p =>
-      <a key={p.role}><span>{p.role}</span><h3>{p.name}</h3><b>{p.phone}</b></a>)}</div>
+      <a key={p.role}><span>{p.role}</span><h3>{p.name}</h3>
+  <b role="link" tabIndex={0} title={`WhatsApp ${p.name}`}
+    onClick={() => window.open(`https://wa.me/${p.phone.replace(/\D/g, '').replace(/^0/, '92')}`, '_blank', 'noopener')}
+    onKeyDown={e => e.key === 'Enter' && e.currentTarget.click()}>{p.phone}</b></a>)}</div>
 
   </section>
 )

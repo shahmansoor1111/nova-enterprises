@@ -2,7 +2,8 @@
 import { serviceImages, blogImages } from '../assets/images'
 export const company = {
   name: 'Nova Enterprises', tagline: 'Innovative Advertising Solutions For a Brighter Tomorrow',
-  about: `Nova Advertiser is a cutting-edge advertising company that specializes in creating visually stunning and effective advertising solutions for businesses of all sizes. Our team of experts uses the latest technology and innovative ideas to craft bespoke advertising strategies that capture attention, engage audiences, and drive results.`,
+  about: `Nova Enterprises is a professional advertising company based in Peshawar, specializing in premium signage, architectural facades, ACP elevations, digital displays, and printing solutions.
+We combine creative ideas, modern technology, and expert craftsmanship to deliver outstanding results. From design to installation, quality, precision, and perfection are at the heart of everything we do.`,
   mission: `At Nova Advertiser, our mission is to help businesses shine brighter in the market with our innovative advertising solutions. We strive to deliver exceptional quality, creativity, and customer service, building long-lasting relationships with our clients.`,
   vision: `Our vision is to become one of Pakistan’s leading and most trusted companies, recognized for delivering innovative designs, exceptional quality, and complete project solutions.
 
