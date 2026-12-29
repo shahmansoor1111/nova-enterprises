@@ -10,6 +10,7 @@ import Blogs from './pages/Blogs'
 import BlogPost from './pages/BlogPost'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import Admin from './admin/Admin'
 import './styles.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -22,5 +23,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <Route path="blogs/:slug" element={<BlogPost />} />
     <Route path="contact" element={<Contact />} />
     <Route path="*" element={<NotFound />} />
+        <Route path="admin" element={<Admin />} />
   </Route></Routes></BrowserRouter>
 )

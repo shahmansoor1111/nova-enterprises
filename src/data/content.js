@@ -53,7 +53,12 @@ export const services = [
     short: 'Bright, colourful illuminated letters that make your name stand out day and night.',
     intro: 'Acrylic letters light up evenly and can be cut to almost any font, logo or colour, which suits restaurants, shops and offices.',
     points: [['Custom shapes','Your own font and logo, cut to size.'],['LED lighting','Even, vivid face lighting or a soft back glow.'],['Installation','Fitted on shopfronts, rooftops and interior walls.']],
-    gallery: serviceImages.acrylicLetters }
+    gallery: serviceImages.acrylicLetters },
+  { slug: 'petrol-cng-pumps', title: 'Petrol and CNG Pump Canopies and Signages', cta: 'Pump Signage',
+    short: 'Canopy fascias, pylon signs and dispenser signage for petrol and CNG stations.',
+    intro: 'We brand fuel stations from the roadside to the dispenser, with canopy lettering, pylon signs and clear number boards.',
+    points: [['Canopies','Fascia cladding with raised, illuminated lettering.'],['Pylon signs','Tall roadside signs with your name and facilities.'],['Station signage','Dispenser numbers, office and facility name boards.']],
+    gallery: serviceImages.petrolPumps }
 ]
 export const blogs = [
   { slug: 'planning-acp', cat: 'ACP Elevation', title: 'Planning an ACP elevation', image: blogImages.planningAcp,

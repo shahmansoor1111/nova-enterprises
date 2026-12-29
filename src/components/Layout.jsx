@@ -5,11 +5,13 @@ import { brandImages } from '../assets/images'
 import Footer from './Footer'
 import ThemeToggle from './ThemeToggle'
 import ServicesMenu from './ServicesMenu'
+import { useUploads } from '../admin/store'
 
 const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/blogs', 'Blogs'], ['/contact', 'Contact us']]
 
 export default function Layout() {
   const { pathname } = useLocation()
+    const uploads = useUploads()
   const [open, setOpen] = useState(false)
   const [services, setServices] = useState(false)
   const closeServices = useCallback(() => setServices(false), [])
@@ -36,6 +38,9 @@ export default function Layout() {
     <header>
       <Link to="/"><img src={brandImages.logo} alt={company.name} /></Link>
       <ThemeToggle />
+            <Link className="adm-link" to="/admin" aria-label="Admin" title="Admin">
+        <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z" /></svg>
+      </Link>
       <button className="menu" aria-expanded={open} onClick={toggleMenu}>{open ? 'Close' : 'Menu'}</button>
       <nav className={open ? 'open' : ''}>
         {links.map(([to, label]) => {
@@ -54,7 +59,7 @@ export default function Layout() {
       </nav>
     </header>
     <ServicesMenu open={services} onClose={closeServices} />
-    <main key={pathname} className="page"><Outlet /></main>
+    <main key={pathname === '/admin' ? pathname : `${pathname}-${uploads}`} className="page"><Outlet /></main>
     <Footer />
   </>)
 }

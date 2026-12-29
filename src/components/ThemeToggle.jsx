@@ -13,7 +13,7 @@ export default function ThemeToggle() {
   const next = mode === 'dark' ? 'light' : 'dark'
   return (
     <button className="mode" onClick={() => setMode(next)} aria-label={`Switch to ${next} mode`}>
-      {mode === 'dark' ? '☀ Light' : '☾ Dark'}
+      {mode === 'dark' ? '☀' : '☾'}
     </button>
   )
 }

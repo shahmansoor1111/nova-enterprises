@@ -15,7 +15,7 @@ export const brandImages = {
 
 /* ---------- Home ---------- */
 export const homeImages = {
-  heroDay: img('hero-building.jpg'),
+  heroDay: img('hero-front.jpg'),
   heroNight: img('hero-building-night.jpg'),
   signPreviewDay: img('building-day.jpg'),
   signPreviewNight: img('building-night.jpg'),
@@ -49,6 +49,28 @@ export const teamImages = {
 
 /* ---------- Services (the last 3 of each list also show on Home and Services) ---------- */
 export const serviceImages = {
+  petrolPumps: [
+    { src: img('pump01.jpg'), title: 'Gandhara canopy', details: 'Red and white canopy fascia with raised Gandhara lettering.' },
+    { src: img('pump02.jpg'), title: 'Tri Zone CNG canopy', details: 'Blue canopy fascia with raised yellow lettering on two sides.' },
+    { src: img('pump03.jpg'), title: 'Tri Zone forecourt', details: 'Full-width blue canopy with matching name boards on the station rooms.' },
+    { src: img('pump04.jpg'), title: 'Tri Zone roadside view', details: 'The canopy and pylon sign as seen from the road.' },
+    { src: img('pump05.jpg'), title: 'Canopy structure', details: 'A canopy frame on site before the fascia signage.' },
+    { src: img('pump06.jpg'), title: 'Dealership pylon sign', details: 'Tall grey pylon sign beside the Kaka Khel canopy.' },
+    { src: img('pump07.jpg'), title: 'CNG 2 dispenser sign', details: 'Illuminated number sign above a CNG dispenser.' },
+    { src: img('pump08.jpg'), title: 'CNG 1 dispenser sign', details: 'Illuminated number sign mounted on a canopy column.' },
+    { src: img('pump09.jpg'), title: 'CNG 3 dispenser sign', details: 'Illuminated dispenser number during site work.' },
+    { src: img('pump10.jpg'), title: 'CNG 4 dispenser sign', details: 'Fitting the illuminated number sign above the dispenser.' },
+    { src: img('pump11.jpg'), title: 'Station building cladding', details: 'Blue and grey cladding on the station service rooms.' },
+    { src: img('pump12.jpg'), title: 'Gas Syndicate-IV canopy', details: 'Blue canopy fascia with raised white lettering.' },
+    { src: img('pump13.jpg'), title: 'Gas Syndicate-IV front', details: 'Canopy lettering seen across the forecourt.' },
+    { src: img('pump14.jpg'), title: 'Gas Syndicate-IV at night', details: 'Lit canopy and lettering in the evening.' },
+    { src: img('pump15.jpg'), title: 'Canopy installation', details: 'Fascia panels being fitted from scaffolding.' },
+    { src: img('pump16.jpg'), title: 'Tri Zone at night', details: 'Illuminated Tri Zone lettering on the canopy.' },
+    { src: img('pump17.jpg'), title: 'Night-time fitting', details: 'Lit Tri Zone CNG lettering while work continues on site.' },
+    { src: img('pump18.jpg'), title: 'Kaka Khel canopy', details: 'Grey and white canopy fascia with raised red lettering.', pos: '15% center' },
+    { src: img('pump19.jpg'), title: 'Tri Zone canopy and boards', details: 'Blue canopy, logo disc and office name boards.', pos: 'left center' },
+    { src: img('pump20.jpg'), title: 'Tri Zone pylon sign', details: 'Tall blue roadside sign with raised lettering and direction panels.' },
+  ],
   acpElevation: [
     { src: img('w15-11.jpg'), title: 'Cladding in progress' },
     { src: img('w15-12.jpg'), title: 'Front taking shape' },
@@ -58,12 +80,25 @@ export const serviceImages = {
     { src: img('acp2.jpg'), title: 'Two-tone commercial concept' },
     { src: img('acp3.jpg'), title: 'Red and silver concept' },
     { src: img('acp4.jpg'), title: 'Wood-finish concept' },
+        { src: img('acp-new1.jpg'), title: 'Grey ACP front in progress', details: 'Silver-grey aluminium composite panels being fitted to a two-storey commercial front.' },
+    { src: img('acp-new2.jpg'), title: 'Panel installation', details: 'Panels going up from scaffolding, with protective film still on the new sheets.' },
+    { src: img('acp-new3.jpg'), title: 'Blue shopfront cladding', details: 'Glossy blue ACP fascia and pillars framing the shop entrances.' },
+    { src: img('acp-new4.jpg'), title: 'Station rooms, blue cladding', details: 'Blue and grey panel cladding across the service rooms of a filling station.' },
+    { src: img('acp-new5.jpg'), title: 'Filling station elevation', details: 'Matching blue cladding on the station building and canopy edge.' },
+    { src: img('acp-new6.jpg'), title: 'Tyre Arena front', details: 'Silver ACP front with raised yellow lettering and brand signs, photographed during installation.' },
+    { src: img('acp-new7.jpg'), title: 'Station front design', details: 'Blue and grey elevation with a lit canopy line, wall lights and room name plates.' },
+    { src: img('acp-new8.jpg'), title: 'Blue and gold building front', details: 'Multi-storey blue cladding with gold bands, downlights and warm-lit windows.' },
+
   ],
   smdScreens: [
     { src: img('smd1.jpg'), title: 'Stage display' },
     { src: img('smd2.jpg'), title: 'Event backdrop' },
     { src: img('smd3.jpg'), title: 'Module assembly' },
     { src: img('smd4.jpg'), title: 'Roadside screen' },
+        { src: img('smd-new1.jpg'), title: 'Nova sign screen', details: 'An LED screen powered on and showing the Nova Advertiser logo.' },
+    { src: img('smd-new2.jpg'), title: 'Curved SMD display', details: 'A curved LED screen wrapped around a pillar, showing 3D-style graphics.' },
+    { src: img('smd-new3.jpg'), title: 'Indoor screen installation', details: 'Our screen being fitted to an indoor feature wall.' },
+    { src: img('smd-new4.jpg'), title: 'Indoor lobby screen', details: 'A portrait LED screen mounted in a lobby, showing the Nova logo.' },
   ],
   signBoards3d: [
     { src: img('w15-00.jpg'), title: 'Acrylic hospital sign' },

@@ -8,18 +8,36 @@
 .svc-view .sheet.on{opacity:1;visibility:visible;transform:none}
 
 .svc-arrow{position:absolute;top:calc(50% - 40px);width:48px;height:48px;border:0;border-radius:50%;
-  display:grid;place-items:center;padding-bottom:5px;font-size:2rem;line-height:1;color:#1a1208;
-  background:linear-gradient(135deg,#f3cf8e,#d38a3b);box-shadow:0 6px 18px #d38a3b55;transition:transform .25s}
+  display:grid;place-items:center;padding-bottom:5px;font-size:2rem;line-height:1;color:#000a3d;
+  background:linear-gradient(135deg,#ccff66,#00ffff);box-shadow:0 6px 18px #00ffff55;transition:transform .25s}
 .svc-arrow:hover{transform:scale(1.1)}
 .svc-arrow.prev{left:0}
 .svc-arrow.next{right:0}
 
 .svc-dots{display:flex;justify-content:center;align-items:center;gap:8px;height:48px;margin-top:14px}
 .svc-dots button{width:10px;height:10px;padding:0;border:0;border-radius:10px;background:#8a939c80;transition:width .3s,background .3s}
-.svc-dots button.on{width:34px;background:linear-gradient(90deg,#d38a3b,#f3cf8e)}
+.svc-dots button.on{width:34px;background:linear-gradient(90deg,#00ffff,#ccff66)}
 
 @media(max-width:900px){
   .svc-car{padding:0}
   .svc-view .sheet{padding:28px 20px;align-content:center}
   .svc-arrow{top:auto;bottom:0}
 }
+/* Photo details popup */
+.svc-pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#000000d9}
+.svc-pop>div{position:relative;width:min(820px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:20px;border-radius:18px;background:#161b22;color:#fff;text-align:center}
+.svc-pop button{border:0;cursor:pointer;padding:0}
+.svc-pop .close,.svc-pop .stage button{flex:none;width:40px;height:40px;border-radius:50%;background:#99ff00;color:#000a3d;font-size:1.5rem;line-height:1}
+.svc-pop .close{position:absolute;top:10px;right:10px}
+.svc-pop .stage{display:flex;align-items:center;gap:10px;margin-top:36px}
+.svc-pop .stage img{flex:1;min-width:0;height:46vh;object-fit:contain}
+.svc-pop h3{margin:12px 0 4px;font-size:1.5rem;color:#fff}
+.svc-pop p{margin:0 auto 10px;color:#fff}
+.svc-pop .thumbs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;justify-content:safe center}
+.svc-pop .thumbs button{flex:none;width:60px;height:60px;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none}
+.svc-pop .thumbs button.on{border-color:#99ff00}
+.svc-pop .thumbs img{width:100%;height:100%;object-fit:cover}
+.svc-view .shot{cursor:pointer}
+/* Petrol and CNG pump slide */
+.sheet.s6{background:#14234f;color:#fff}
+.svc-view .sheet.s6 h3{font-size:clamp(1.8rem,2.6vw,2.6rem)}
