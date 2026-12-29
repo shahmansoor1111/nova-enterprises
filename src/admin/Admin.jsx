@@ -1,26 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { services } from '../data/content'
+import { supabase, ADMIN_EMAIL } from '../lib/supabase'
 import { addImage, removeImage, getUploads, useUploads } from './store'
 import './Admin.css'
 
-// Temporary demo password. Anyone can read it in the code: replace with server login before going live.
-const PASSWORD = '1122'
-
 export default function Admin() {
-  const [allowed, setAllowed] = useState(() => sessionStorage.getItem('nova-admin') === 'yes')
+  const [allowed, setAllowed] = useState(false)
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
-  const login = e => {
+  useEffect(() => {
+    supabase?.auth.getSession().then(({ data }) => setAllowed(Boolean(data.session)))
+  }, [])
+
+  const login = async e => {
     e.preventDefault()
-    if (password !== PASSWORD) return setError('Wrong password. Please try again.')
-    sessionStorage.setItem('nova-admin', 'yes')
+    if (!supabase) return setError('Supabase settings are missing.')
+    const { error } = await supabase.auth.signInWithPassword({ email: ADMIN_EMAIL, password })
+    if (error) return setError('Wrong password. Please try again.')
     setError('')
     setAllowed(true)
   }
 
-  const logout = () => {
-    sessionStorage.removeItem('nova-admin')
+  const logout = async () => {
+    await supabase.auth.signOut()
     setPassword('')
     setAllowed(false)
   }
@@ -88,7 +91,7 @@ function Dashboard({ onLogout }) {
         <h2>Admin dashboard</h2>
         <button className="adm-ghost" onClick={onLogout}>Log out</button>
       </div>
-      <p className="adm-note">Demo mode: uploaded images are saved in this browser only. Other visitors cannot see them yet.</p>
+      <p className="adm-note">Uploaded images are saved online and visible to all visitors.</p>
 
       <h3>1. Choose a section</h3>
       <div className="adm-cats">

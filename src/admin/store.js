@@ -1,36 +1,25 @@
-// Demo storage: uploaded images live in THIS browser only (IndexedDB).
-// To go live, replace addImage, removeImage and readAll with calls to your server.
+// Uploaded images are stored in Supabase, so every visitor sees them.
 import { useEffect, useState } from 'react'
 import { services } from '../data/content'
+import { supabase } from '../lib/supabase'
 
 const original = services.map(s => [...s.gallery])   // images that come with the code
 const listeners = new Set()
 let uploads = []
 let version = 0
 
-const openDb = () => new Promise((ok, fail) => {
-  const req = indexedDB.open('nova-admin', 1)
-  req.onupgradeneeded = () => req.result.createObjectStore('images', { keyPath: 'id' })
-  req.onsuccess = () => ok(req.result)
-  req.onerror = () => fail(req.error)
-})
+const BUCKET = 'site-images'
 
-const run = async (mode, action) => {
-  const db = await openDb()
-  return new Promise((ok, fail) => {
-    const tx = db.transaction('images', mode)
-    const req = action(tx.objectStore('images'))
-    tx.oncomplete = () => { db.close(); ok(req.result) }
-    tx.onabort = tx.onerror = () => { db.close(); fail(tx.error) }
-  })
+async function readAll() {
+  if (!supabase) return []
+  const { data, error } = await supabase.from('images').select('*').order('created_at')
+  if (error) throw error
+  return data
 }
 
-const readAll = () => run('readonly', s => s.getAll())
-
 async function refresh() {
-  const rows = (await readAll()).sort((a, b) => a.created - b.created)
-  uploads.forEach(u => URL.revokeObjectURL(u.src))
-  uploads = rows.map(r => ({ ...r, src: URL.createObjectURL(r.blob) }))
+  const rows = await readAll()
+  uploads = rows.map(r => ({ ...r, src: supabase.storage.from(BUCKET).getPublicUrl(r.path).data.publicUrl }))
   services.forEach((s, i) => {
     const mine = uploads.filter(u => u.slug === s.slug)
     const list = [...original[i]]
@@ -59,13 +48,24 @@ async function shrink(file) {
 
 export async function addImage({ slug, file, title, details, home }) {
   const blob = await shrink(file)
-  const row = { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, created: Date.now(), slug, title, details, home, blob }
-  await run('readwrite', s => s.add(row))
+  const path = `${slug}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`
+  const files = supabase.storage.from(BUCKET)
+  const sent = await files.upload(path, blob, { contentType: 'image/jpeg', cacheControl: '3600' })
+  if (sent.error) throw sent.error
+  const { error } = await supabase.from('images').insert({ slug, title, details, home, path })
+  if (error) {
+    await files.remove([path])   // do not leave an unused file behind
+    throw error
+  }
   await refresh()
 }
 
 export async function removeImage(id) {
-  await run('readwrite', s => s.delete(id))
+  const { data, error } = await supabase.from('images').delete().eq('id', id).select()
+  if (error) throw error
+  if (!data.length) throw new Error('Not allowed')
+  const gone = await supabase.storage.from(BUCKET).remove([data[0].path])
+  if (gone.error) console.error(gone.error)
   await refresh()
 }
 
