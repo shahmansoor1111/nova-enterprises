@@ -6,6 +6,7 @@ import Footer from './Footer'
 import ThemeToggle from './ThemeToggle'
 import ServicesMenu from './ServicesMenu'
 import { useUploads } from '../admin/store'
+import useScrollReveal from './useScrollReveal'
 
 const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/blogs', 'Blogs'], ['/contact', 'Contact us']]
 
@@ -13,8 +14,9 @@ export default function Layout() {
   const { pathname } = useLocation()
     const uploads = useUploads()
   const [open, setOpen] = useState(false)
-  const [services, setServices] = useState(false)
-  const closeServices = useCallback(() => setServices(false), [])
+const [services, setServices] = useState(false)
+const closeServices = useCallback(() => setServices(false), [])
+useScrollReveal()
 
   useEffect(() => {
     setOpen(false)
@@ -59,7 +61,9 @@ export default function Layout() {
       </nav>
     </header>
     <ServicesMenu open={services} onClose={closeServices} />
-    <main key={pathname === '/admin' ? pathname : `${pathname}-${uploads}`} className="page"><Outlet /></main>
+    <main key={pathname} className="page">
+  <div key={pathname === '/admin' ? 'admin' : uploads}><Outlet /></div>
+</main>
     <Footer />
   </>)
 }
