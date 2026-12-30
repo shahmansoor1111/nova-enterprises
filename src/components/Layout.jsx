@@ -43,7 +43,11 @@ useScrollReveal()
             <Link className="adm-link" to="/admin" aria-label="Admin" title="Admin">
         <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z" /></svg>
       </Link>
-      <button className="menu" aria-expanded={open} onClick={toggleMenu}>{open ? 'Close' : 'Menu'}</button>
+      <button className="menu" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={toggleMenu}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+    <path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+  </svg>
+</button>
       <nav className={open ? 'open' : ''}>
         {links.map(([to, label]) => {
           const isServices = to === '/services'

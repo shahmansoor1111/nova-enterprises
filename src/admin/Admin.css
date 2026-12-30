@@ -4,20 +4,20 @@
 .adm-login{display:grid;place-items:center}
 .adm-login .adm-card{width:min(360px,100%)}
 .adm-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.adm-card{display:grid;gap:1rem;padding:24px;border-radius:18px;border:1px solid #99ff0055;background:#8881}
+.adm-card{display:grid;gap:1rem;padding:24px;border-radius:18px;border:1px solid #e0a45855;background:#8881}
 .adm label{display:grid;gap:6px;font-weight:600}
 .adm input:not([type=checkbox]),.adm textarea{width:100%;box-sizing:border-box;padding:.7rem;border-radius:10px;border:1px solid #8886;background:#fff;color:#111;font:inherit}
 .adm .adm-check{display:flex;align-items:center;gap:10px}
-.adm .adm-drop{padding:20px;border:2px dashed #99ff00;border-radius:14px;text-align:center}
+.adm .adm-drop{padding:20px;border:2px dashed #e0a458;border-radius:14px;text-align:center}
 .adm button{font:inherit;cursor:pointer}
-.adm-btn{padding:.75rem 1.4rem;border:0;border-radius:10px;font-weight:700;background:linear-gradient(135deg,#ccff66,#00ffff);color:#000a3d}
+.adm-btn{padding:.75rem 1.4rem;border:0;border-radius:10px;font-weight:700;background:linear-gradient(135deg,#f3cf8e,#d38a3b);color:#1a1208}
 .adm-btn:disabled{opacity:.5;cursor:not-allowed}
 .adm-ghost,.adm-cats button,.adm-grid button{border:1px solid #8886;border-radius:10px;background:transparent;color:inherit}
 .adm-ghost{padding:.45rem 1rem}
 .adm-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .adm-cats button{display:grid;gap:4px;align-content:start;padding:14px;text-align:left}
-.adm-cats button.on{border-color:#99ff00;background:#99ff0026}
-.adm-note{padding:10px 14px;border-left:4px solid #99ff00;background:#99ff0020;max-width:none}
+.adm-cats button.on{border-color:#e0a458;background:#e0a45826}
+.adm-note{padding:10px 14px;border-left:4px solid #e0a458;background:#e0a45820;max-width:none}
 .adm-error{color:#e5534b;margin:0}
 .adm-msg{font-weight:600}
 .adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
@@ -27,6 +27,12 @@
 .adm-grid button:hover{border-color:#e5534b;color:#e5534b}
 
 /* Admin icon in the navbar */
-[data-mode] header .adm-link{order:3;flex:none;display:grid;place-items:center;width:38px;height:38px;margin-left:10px;border-radius:50%;border:1px solid #99ff0088;color:#99ff00}
+[data-mode] header .adm-link{order:3;flex:none;display:grid;place-items:center;width:38px;height:38px;margin-left:10px;border-radius:50%;border:1px solid #e0a45888;color:#e0a458}
 [data-mode] header .adm-link svg{width:19px;height:19px;fill:currentColor}
 @media(max-width:900px){[data-mode] header .adm-link{order:0;margin:0 10px 0 0}}
+/* Show / hide password */
+.adm-pass{position:relative;display:block}
+.adm .adm-pass input{padding-right:3rem}
+.adm .adm-eye{position:absolute;right:6px;top:50%;translate:0 -50%;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#555;cursor:pointer}
+.adm .adm-eye:hover{color:#d38a3b}
+.adm-eye svg{width:22px;height:22px}

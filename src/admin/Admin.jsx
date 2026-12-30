@@ -8,6 +8,7 @@ export default function Admin() {
   const [allowed, setAllowed] = useState(false)
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [show, setShow] = useState(false)
 
   useEffect(() => {
     supabase?.auth.getSession().then(({ data }) => setAllowed(Boolean(data.session)))
@@ -25,6 +26,7 @@ export default function Admin() {
   const logout = async () => {
     await supabase.auth.signOut()
     setPassword('')
+    setShow(false)
     setAllowed(false)
   }
 
@@ -33,7 +35,16 @@ export default function Admin() {
       <form className="adm-card" onSubmit={login}>
         <h2>Admin login</h2>
         <label>Password
-          <input type="password" value={password} onChange={e => setPassword(e.target.value)} autoFocus />
+          <span className="adm-pass">
+            <input type={show ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} autoFocus />
+            <button type="button" className="adm-eye" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+                {show && <path d="M3 3l18 18" />}
+              </svg>
+            </button>
+          </span>
         </label>
         {error && <p className="adm-error" role="alert">{error}</p>}
         <button className="adm-btn">Open dashboard</button>
