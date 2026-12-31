@@ -15,7 +15,7 @@ export default function Hero() {
       </div>
       <div className="hero2-media">
         <div className="hero2-frame">
-          <img src="/img/hero-day.jpg" alt="Nova building with large advertising screens and a CNG station" />
+          <img src="/img/hero-day.jpg" alt="Nova Enterprises signage, SMD screens and petrol pump branding in Peshawar" />
           <img className="night" src="/img/hero-night.jpg" alt="" aria-hidden="true" />
         </div>
       </div>

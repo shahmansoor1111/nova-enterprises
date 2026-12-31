@@ -7,6 +7,7 @@ import ThemeToggle from './ThemeToggle'
 import ServicesMenu from './ServicesMenu'
 import { useUploads } from '../admin/store'
 import useScrollReveal from './useScrollReveal'
+import useSeo from './useSeo'
 
 const links = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/blogs', 'Blogs'], ['/contact', 'Contact us']]
 
@@ -17,6 +18,7 @@ export default function Layout() {
 const [services, setServices] = useState(false)
 const closeServices = useCallback(() => setServices(false), [])
 useScrollReveal()
+useSeo()
 
   useEffect(() => {
     setOpen(false)

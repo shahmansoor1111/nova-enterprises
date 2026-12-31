@@ -1,4 +1,4 @@
-# Nova Advertiser website
+# Nova Enterprises website
 
 Needs Node.js 18 or newer.
 
@@ -10,7 +10,7 @@ Needs Node.js 18 or newer.
 Edit text, contacts, services and blogs in `src/data/content.js`. Put photos in `public/img/`.
 
 ## Still needed
-- Confirm company name (brief: Nova Enterprises; company book: Nova Advertiser)
+- Confirm company name (brief: Nova Enterprises; company book: Nova Enterprises)
 - Manager and Managing Director names and numbers
 - Vision statement and company history
 - Confirm the Facebook link (built from the handle "nova112")

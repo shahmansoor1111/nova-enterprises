@@ -1,0 +1,7 @@
+DirectorySlash Off
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !=/
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
+RewriteRule ^(.*?)/?$ /$1/index.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ /index.html [L]

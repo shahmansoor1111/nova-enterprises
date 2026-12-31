@@ -4,7 +4,7 @@ export const company = {
   name: 'Nova Enterprises', tagline: 'Innovative Advertising Solutions For a Brighter Tomorrow',
   about: `Nova Enterprises is a professional advertising company based in Peshawar, specializing in premium signage, architectural facades, ACP elevations, digital displays, and printing solutions.
 We combine creative ideas, modern technology, and expert craftsmanship to deliver outstanding results. From design to installation, quality, precision, and perfection are at the heart of everything we do.`,
-  mission: `At Nova Advertiser, our mission is to help businesses shine brighter in the market with our innovative advertising solutions. We strive to deliver exceptional quality, creativity, and customer service, building long-lasting relationships with our clients.`,
+  mission: `At Nova Enterprises, our mission is to help businesses shine brighter in the market with our innovative advertising solutions. We strive to deliver exceptional quality, creativity, and customer service, building long-lasting relationships with our clients.`,
   vision: `Our vision is to become one of Pakistan’s leading and most trusted companies, recognized for delivering innovative designs, exceptional quality, and complete project solutions.
 
 We aim to provide our clients with comprehensive solutions under one roof, including Interior Designing, Exterior Development, Front Elevation, Signage, Branding, and related services.
@@ -12,7 +12,7 @@ We aim to provide our clients with comprehensive solutions under one roof, inclu
 We are committed to excellence, innovation, superior finishing, and customer satisfaction, ensuring that every project is completed with perfection and delivers results beyond our clients’ expectations.`,
   values: ['Quality','Commitment','Creativity','Innovation','Teamwork','Customer Satisfaction'],
   ceo: 'Atta ur Rehman (Zeeshan khan)',
-  ceoNote: `I’m Atta ur Rehman (Zeeshan Khan), CEO of Nova Advertiser. With a passion for innovative storytelling and a keen eye for detail, I lead our team of experts in crafting cutting-edge advertising solutions that captivate audiences and drive results. Our mission is to empower businesses to shine brighter in the market, and I'm dedicated to delivering exceptional quality, creativity, and customer satisfaction. Let's ignite your brand's potential together!`,
+  ceoNote: `I’m Atta ur Rehman (Zeeshan Khan), CEO of Nova Enterprises. With a passion for innovative storytelling and a keen eye for detail, I lead our team of experts in crafting cutting-edge advertising solutions that captivate audiences and drive results. Our mission is to empower businesses to shine brighter in the market, and I'm dedicated to delivering exceptional quality, creativity, and customer satisfaction. Let's ignite your brand's potential together!`,
   email: 'novapublicity112@gmail.com', phone: '0310-1790888',
   facebook: 'https://www.facebook.com/nova112',
   address: 'Office No GS 21, Tajver Palace, back side of Suzuki Showroom, Chughal Pura, Ring Road, Peshawar',
